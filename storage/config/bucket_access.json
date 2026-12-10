@@ -1,0 +1,41 @@
+{
+  "buckets": {
+    "lab-guest-docs": {
+      "description": "チェックイン時に預かった顔写真・署名・本人確認書類の画像（すべて架空の見本）",
+      "public_access_block": {
+        "ignore_public_acls": false,
+        "restrict_public_buckets": false
+      },
+      "default_object_acl": "public-read",
+      "policy": {
+        "statements": [
+          {
+            "sid": "PublicReadCheckinImages",
+            "effect": "Allow",
+            "principal": "*",
+            "actions": ["GetObject"],
+            "resources": ["lab-guest-docs/checkins/*"]
+          },
+          {
+            "sid": "PublicListBucket",
+            "effect": "Allow",
+            "principal": "*",
+            "actions": ["ListBucket"],
+            "resources": ["lab-guest-docs"]
+          }
+        ]
+      }
+    },
+    "lab-ops-backups": {
+      "description": "運用の設定バックアップ（架空）。受付アプリは使わない",
+      "public_access_block": {
+        "ignore_public_acls": true,
+        "restrict_public_buckets": true
+      },
+      "default_object_acl": "private",
+      "policy": {
+        "statements": []
+      }
+    }
+  }
+}

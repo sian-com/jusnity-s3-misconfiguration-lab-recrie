@@ -1,0 +1,10 @@
+[
+  {"checkin_id": 1001, "facility_id": 1, "guest_name": "山田 太郎", "reservation_code": "RSV-DEMO-1001", "checked_in_on": "2026-04-01",
+   "images": {"face": "checkins/1001/face.svg", "signature": "checkins/1001/signature.svg", "id_document": "checkins/1001/id_document.svg"}},
+  {"checkin_id": 1002, "facility_id": 1, "guest_name": "佐藤 花子", "reservation_code": "RSV-DEMO-1002", "checked_in_on": "2026-04-02",
+   "images": {"face": "checkins/1002/face.svg", "signature": "checkins/1002/signature.svg", "id_document": "checkins/1002/id_document.svg"}},
+  {"checkin_id": 2001, "facility_id": 2, "guest_name": "鈴木 一郎", "reservation_code": "RSV-DEMO-2001", "checked_in_on": "2026-04-03",
+   "images": {"face": "checkins/2001/face.svg", "signature": "checkins/2001/signature.svg", "id_document": "checkins/2001/id_document.svg"}},
+  {"checkin_id": 2002, "facility_id": 2, "guest_name": "伊藤 美咲", "reservation_code": "RSV-DEMO-2002", "checked_in_on": "2026-04-04",
+   "images": {"face": "checkins/2002/face.svg", "signature": "checkins/2002/signature.svg", "id_document": "checkins/2002/id_document.svg"}}
+]

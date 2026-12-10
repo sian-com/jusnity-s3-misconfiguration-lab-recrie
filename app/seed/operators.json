@@ -1,0 +1,4 @@
+[
+  {"operator_id": 1, "facility_id": 1, "facility_name": "架空ホテル北館", "display_name": "フロント担当A", "api_token": "tok_frontdesk_north"},
+  {"operator_id": 2, "facility_id": 2, "facility_name": "架空ホテル南館", "display_name": "フロント担当B", "api_token": "tok_frontdesk_south"}
+]

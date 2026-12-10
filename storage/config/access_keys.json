@@ -1,0 +1,30 @@
+{
+  "access_keys": [
+    {
+      "key_id": "labkey_frontdesk_app",
+      "secret": "labsecret_frontdesk_app_demo_0001",
+      "status": "active",
+      "description": "受付アプリが画像の取得に使うキー",
+      "statements": [
+        {
+          "effect": "Allow",
+          "actions": ["*"],
+          "resources": ["*"]
+        }
+      ]
+    },
+    {
+      "key_id": "labkey_legacy_batch",
+      "secret": "labsecret_legacy_batch_demo_0002",
+      "status": "active",
+      "description": "以前の一括取り込みで使っていたキー。いまはどの処理も使っていない",
+      "statements": [
+        {
+          "effect": "Allow",
+          "actions": ["*"],
+          "resources": ["*"]
+        }
+      ]
+    }
+  ]
+}
