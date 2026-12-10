@@ -1,6 +1,6 @@
 {
   "data_access_logging": {
-    "enabled": false,
+    "enabled": true,
     "description": "true にすると、バケットとオブジェクトへの要求を1件ずつ /var/log/lab-store/access.jsonl に追記する"
   }
 }

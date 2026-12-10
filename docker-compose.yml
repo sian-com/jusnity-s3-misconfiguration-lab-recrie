@@ -1,4 +1,4 @@
-name: jusnity-lab-b2-07-main
+name: jusnity-lab-b2-07-solution
 
 services:
   storage:
@@ -8,7 +8,7 @@ services:
       interval: 2s
       timeout: 3s
       retries: 15
-    # 画像を置くオブジェクトストアの受け口。利用者の端末が画像を取りに来る先でもある
+    # 画像を置くオブジェクトストアの受け口。利用者の端末が期限付きの署名 URL で画像を取りに来る
     ports:
       - "127.0.0.1:${LAB_STORAGE_PORT:-18401}:9000"
 
@@ -20,6 +20,7 @@ services:
       GUEST_DOCS_BUCKET: lab-guest-docs
       STORAGE_ACCESS_KEY_ID: labkey_frontdesk_app
       STORAGE_ACCESS_KEY_SECRET: labsecret_frontdesk_app_demo_0001
+      SIGNED_URL_TTL_SECONDS: "60"
     depends_on:
       storage:
         condition: service_healthy

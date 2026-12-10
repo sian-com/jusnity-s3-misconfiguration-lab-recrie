@@ -14,11 +14,11 @@ from pathlib import Path
 from typing import Optional
 from urllib.parse import quote
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 SERVICE_NAME = "jusnity-lab-b2-07-frontdesk-app"
-VARIANT = "vulnerable-main"
+VARIANT = "hardened-solution"
 STORAGE_SERVICE_NAME = "jusnity-lab-b2-07-object-store"
 
 STORAGE_INTERNAL_BASE = os.environ["STORAGE_INTERNAL_BASE"].rstrip("/")
@@ -26,6 +26,8 @@ STORAGE_PUBLIC_BASE = os.environ["STORAGE_PUBLIC_BASE"].rstrip("/")
 GUEST_DOCS_BUCKET = os.environ.get("GUEST_DOCS_BUCKET", "lab-guest-docs")
 STORAGE_ACCESS_KEY_ID = os.environ["STORAGE_ACCESS_KEY_ID"]
 STORAGE_ACCESS_KEY_SECRET = os.environ["STORAGE_ACCESS_KEY_SECRET"]
+# 利用者へ渡す署名付き URL の寿命。オブジェクトストア側の上限（300秒）を超えない範囲に丸める
+SIGNED_URL_TTL_SECONDS = max(1, min(300, int(os.environ.get("SIGNED_URL_TTL_SECONDS", "60"))))
 
 SEED_DIR = Path(__file__).parent / "seed"
 OPERATORS = json.loads((SEED_DIR / "operators.json").read_text(encoding="utf-8"))
@@ -33,6 +35,14 @@ CHECKINS = {c["checkin_id"]: c for c in json.loads((SEED_DIR / "checkins.json").
 IMAGE_KINDS = ("face", "signature", "id_document")
 
 app = FastAPI(title="Front Desk Check-in Demo", docs_url=None, redoc_url=None, openapi_url=None)
+
+
+@app.middleware("http")
+async def no_store(request: Request, call_next):
+    """期限付きの URL や氏名を含む応答を、途中のキャッシュに残させない。"""
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 def signed_url(base: str, method: str, path: str, ttl_seconds: int) -> str:
@@ -118,8 +128,9 @@ def checkin_detail(checkin_id: int, authorization: Optional[str] = Header(defaul
                 "kind": kind,
                 "content_type": meta["content_type"],
                 "size_bytes": meta["size_bytes"],
-                # 画像はオブジェクトストアの URL をそのまま渡し、利用者の端末が直接取りに行く
-                "url": f"{STORAGE_PUBLIC_BASE}{object_path(key)}",
+                # 認証と施設の照合を通った担当者にだけ、この画像1枚・GET 専用・短い期限の署名付き URL を渡す
+                "url": signed_url(STORAGE_PUBLIC_BASE, "GET", object_path(key), SIGNED_URL_TTL_SECONDS),
+                "expires_in": SIGNED_URL_TTL_SECONDS,
             }
         )
     return {
